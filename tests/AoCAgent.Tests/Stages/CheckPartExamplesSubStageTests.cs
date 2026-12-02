@@ -20,7 +20,7 @@ internal class CheckPartExamplesSubStageTests
 		A.CallTo(() => part.GetExamples()).Returns([]);
 
 		var result = RunExamples(part);
-		result.Value.Should().Be(new CheckExamplesResult.NoExamples());
+		result.Value.Value.Should().Be(new NoExamples());
 		await Verify(result.Console);
 	}
 
@@ -37,7 +37,7 @@ internal class CheckPartExamplesSubStageTests
 		A.CallTo(() => part.GetExamples()).Returns([]);
 
 		var result = RunExamples(part);
-		result.Value.Should().Be(new CheckExamplesResult.SkipNoExamples());
+		result.Value.Value.Should().Be(new SkipNoExamples());
 		await Verify(result.Console);
 	}
 
@@ -68,7 +68,7 @@ internal class CheckPartExamplesSubStageTests
 		A.CallTo(() => part.GetExamples()).Returns(examples);
 
 		var result = RunExamples(part);
-		result.Value.Should().Be(new CheckExamplesResult.AllCorrect());
+		result.Value.Value.Should().Be(new AllCorrect());
 		await Verify(result.Console);
 	}
 
@@ -96,7 +96,7 @@ internal class CheckPartExamplesSubStageTests
 		A.CallTo(() => part.GetExamples()).Returns(examples);
 
 		var result = RunExamples(part);
-		result.Value.Should().Be(new CheckExamplesResult.NotImplemented());
+		result.Value.Value.Should().Be(new NotImplemented());
 		await Verify(result.Console);
 	}
 
@@ -136,7 +136,7 @@ internal class CheckPartExamplesSubStageTests
 
 		A.CallTo(() => part.GetExamples()).Returns(examples);
 		var result = RunExamples(part);
-		result.Value.Should().BeOfType<CheckExamplesResult.Failed>()
+		result.Value.Value.Should().BeOfType<Failed>()
 			.Which.FailedExamples.Should().SatisfyRespectively(
 				x =>
 				{

@@ -13,7 +13,7 @@ internal class SubmitAnswersStage(RunnerContext runnerContext, SubmitAnswerSubSt
 			.Choose(x =>
 			{
 				var (part, result) = x;
-				return result is CheckExamplesResult.AllCorrect or CheckExamplesResult.SkipNoExamples
+				return result is AllCorrect or SkipNoExamples
 					? part
 					: null;
 			}).ToList();

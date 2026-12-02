@@ -1,13 +1,17 @@
 namespace mazharenko.AoCAgent.Client;
 
-internal abstract record SubmissionResult
+public record Correct;
+public record Incorrect;
+public record TooLow;
+public record TooHigh;
+public record TooRecently(TimeSpan LeftToWait);
+
+internal union SubmissionResult(Correct, Incorrect, TooLow, TooHigh, TooRecently)
 {
-	private SubmissionResult(){}
-	public record Correct : SubmissionResult;
-	public record Incorrect : SubmissionResult;
-	public record TooLow : SubmissionResult;
-	public record TooHigh : SubmissionResult;
-	public record TooRecently(TimeSpan LeftToWait) : SubmissionResult;
+	public override string? ToString()
+	{
+		return Value?.ToString();
+	}
 }
 
 internal class Stats(ISet<(DayNum, PartNum)> solvedParts)

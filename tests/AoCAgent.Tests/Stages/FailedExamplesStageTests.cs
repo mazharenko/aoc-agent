@@ -12,13 +12,13 @@ public class FailedExamplesStageTests
 		var exampleResults = new List<(RunnerPart, CheckExamplesResult)>
 		{
 			(FakePart.Strict.RunnerPart(1, 1), 
-				new CheckExamplesResult.AllCorrect()),
+				new AllCorrect()),
 			(FakePart.Strict.RunnerPart(2, 1), 
-				new CheckExamplesResult.NoExamples()),
+				new NoExamples()),
 			(FakePart.Strict.RunnerPart(3, 1), 
-				new CheckExamplesResult.NotImplemented()),
+				new NotImplemented()),
 			(FakePart.Strict.RunnerPart(4, 1), 
-				new CheckExamplesResult.SkipNoExamples())
+				new SkipNoExamples())
 		};
 
 		var services = new ServiceCollection();
@@ -50,9 +50,9 @@ public class FailedExamplesStageTests
 		var exampleResults = new List<(RunnerPart, CheckExamplesResult)>
 		{
 			(FakePart.Strict.RunnerPart(1, 1),
-				new CheckExamplesResult.Failed([failedExampleResult, failedWithExceptionExampleResult])),
+				new Failed([failedExampleResult, failedWithExceptionExampleResult])),
 			(FakePart.Strict.RunnerPart(1, 2),
-				new CheckExamplesResult.Failed([failedExampleResult, failedWithExceptionExampleResult]))
+				new Failed([failedExampleResult, failedWithExceptionExampleResult]))
 		};
 		
 

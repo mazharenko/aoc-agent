@@ -9,7 +9,7 @@ internal class FailedExamplesStage(RunnerContext runnerContext)
 	{
 		var failedExamples = exampleResults.Choose(x =>
 		{
-			if (x.result is CheckExamplesResult.Failed failed)
+			if (x.result is Failed failed)
 				return (x.part.Day, x.part, failed).ToNullable();
 			return null;
 		}).ToList();

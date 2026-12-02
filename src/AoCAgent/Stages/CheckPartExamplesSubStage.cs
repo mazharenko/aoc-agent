@@ -16,13 +16,13 @@ internal class CheckPartExamplesSubStage(RunnerContext runnerContext) : ICheckPa
 		if (examples.Count == 0 && part.Part.Settings.BypassNoExamples)
 		{
 			runnerContext.Console.MarkupLine($"Day {part.Day:00} Part {part.PartNum} - [green bold]no examples[/]");
-			return new CheckExamplesResult.SkipNoExamples();
+			return new SkipNoExamples();
 		}
 
 		if (examples.Count == 0)
 		{
 			runnerContext.Console.MarkupLine($"Day {part.Day:00} Part {part.PartNum} - [grey]no examples[/]");
-			return new CheckExamplesResult.NoExamples();
+			return new NoExamples();
 		}
 
 		IList<(NamedExample, string?, Exception?)> failedExamples = new List<(NamedExample, string?, Exception?)>();
@@ -37,7 +37,7 @@ internal class CheckPartExamplesSubStage(RunnerContext runnerContext) : ICheckPa
 			catch (NotImplementedException)
 			{
 				runnerContext.Console.MarkupLine($"Day {part.Day:00} Part {part.PartNum} - [grey]not implemented[/]");
-				return new CheckExamplesResult.NotImplemented();
+				return new NotImplemented();
 			}
 			catch (Exception e)
 			{
@@ -48,10 +48,10 @@ internal class CheckPartExamplesSubStage(RunnerContext runnerContext) : ICheckPa
 		if (failedExamples.Count == 0)
 		{
 			runnerContext.Console.MarkupLine($"Day {part.Day:00} Part {part.PartNum} - [green bold]all correct[/]");
-			return new CheckExamplesResult.AllCorrect();
+			return new AllCorrect();
 		}
 
 		runnerContext.Console.MarkupLine($"Day {part.Day:00} Part {part.PartNum} - [red]failed {failedExamples.Count} examples[/]");
-		return new CheckExamplesResult.Failed(failedExamples);
+		return new Failed(failedExamples);
 	}
 }
