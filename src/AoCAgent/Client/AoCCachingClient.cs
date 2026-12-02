@@ -40,32 +40,56 @@ internal class AoCCachingClient(int year, IAoCClient underlyingClient) : IAoCCli
 		if (existingAttempt is not null)
 			result = existingAttempt.Verdict switch
 			{
-				DbAttemptVerdict.Correct => new SubmissionResult.Correct(),
-				DbAttemptVerdict.TooLow => new SubmissionResult.TooLow(),
-				DbAttemptVerdict.TooHigh => new SubmissionResult.TooHigh(),
-				DbAttemptVerdict.Incorrect => new SubmissionResult.Incorrect()
+				DbAttemptVerdict.Correct => new Correct(),
+				DbAttemptVerdict.TooLow => new TooLow(),
+				DbAttemptVerdict.TooHigh => new TooHigh(),
+				DbAttemptVerdict.Incorrect => new Incorrect()
 			};
 		else
 		{
 			result = await underlyingClient.SubmitAnswer(day, part, answer);
 
-			if (result is not SubmissionResult.TooRecently)
-				db.GetCollection<DbAttempt>().Upsert(new DbAttempt
-				{
-					PartId = new DbPartId(day, part),
-					Answer = answer,
-					Verdict = result switch
+			switch (result)
+			{
+				case Correct:
+					db.GetCollection<DbAttempt>().Upsert(new DbAttempt
 					{
-						SubmissionResult.Correct => DbAttemptVerdict.Correct,
-						SubmissionResult.Incorrect => DbAttemptVerdict.Incorrect,
-						SubmissionResult.TooHigh => DbAttemptVerdict.TooHigh,
-						SubmissionResult.TooLow => DbAttemptVerdict.TooLow,
-						_ => throw new ArgumentOutOfRangeException(nameof(result))
-					}
-				});
+						PartId = new DbPartId(day, part),
+						Answer = answer,
+						Verdict = DbAttemptVerdict.Correct
+					});
+					break;
+				case Incorrect:
+					db.GetCollection<DbAttempt>().Upsert(new DbAttempt
+					{
+						PartId = new DbPartId(day, part),
+						Answer = answer,
+						Verdict = DbAttemptVerdict.Incorrect
+					});
+					break;
+				case TooHigh:
+					db.GetCollection<DbAttempt>().Upsert(new DbAttempt
+					{
+						PartId = new DbPartId(day, part),
+						Answer = answer,
+						Verdict = DbAttemptVerdict.TooHigh
+					});
+					break;
+				case TooLow:
+					db.GetCollection<DbAttempt>().Upsert(new DbAttempt
+					{
+						PartId = new DbPartId(day, part),
+						Answer = answer,
+						Verdict = DbAttemptVerdict.TooLow
+					});
+					break;
+				case TooRecently:
+					break;
+			}
+			
 		}
 
-		if (result is SubmissionResult.Correct)
+		if (result is Correct)
 		{// todo extract?
 			var stats = db.GetCollection<DbStats>().Query().FirstOrDefault();
 			stats.Solved = 

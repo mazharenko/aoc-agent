@@ -54,7 +54,7 @@ internal class CheckExamplesStageTests
 		var notSolvedButImplemented = new RunnerPart(DayNum.Create(1), PartNum._2, A.Fake<IPart>());
 		SetNotSolved(notSolvedButImplemented);
 		SetImplemented(notSolvedButImplemented);
-		var notSolvedButImplementedExpectedResult = new CheckExamplesResult.AllCorrect();
+		var notSolvedButImplementedExpectedResult = new AllCorrect();
 
 		var solvedAndNotImplemented = new RunnerPart(DayNum.Create(4), PartNum._1, A.Fake<IPart>());
 		SetSolved(solvedAndNotImplemented);

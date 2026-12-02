@@ -2,19 +2,14 @@ using mazharenko.AoCAgent.Base;
 
 namespace mazharenko.AoCAgent.Stages;
 
-internal abstract record CheckExamplesResult
-{
-	private CheckExamplesResult()
-	{
-	}
+public union CheckExamplesResult(AllCorrect, NotImplemented, NoExamples, SkipNoExamples, Failed);
 
-	public record AllCorrect : CheckExamplesResult;
+public record AllCorrect;
 
-	public record NotImplemented : CheckExamplesResult;
+public record NotImplemented;
 
-	public record NoExamples : CheckExamplesResult;
+public record NoExamples;
 
-	public record SkipNoExamples : CheckExamplesResult;
+public record SkipNoExamples;
 
-	public record Failed(IList<(NamedExample example, string? actual, Exception? exception)> FailedExamples) : CheckExamplesResult;
-}
+public record Failed(IList<(NamedExample example, string? actual, Exception? exception)> FailedExamples);

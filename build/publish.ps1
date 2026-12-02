@@ -9,9 +9,7 @@ param(
 $PSNativeCommandUseErrorActionPreference = $true
 $ErrorActionPreference = 'Stop'
 
-dotnet build -c Release -p:Version=$version
-
-dotnet paket pack "nuget" --version $version
+dotnet pack "./src/AoCAgent/AoCAgent.csproj" -c Release -o "./nuget" -p:Version=$version -p:PackageVersion=$version
 
 foreach($file in (Get-ChildItem "nuget" -Recurse -Include *.nupkg)) {
 	dotnet nuget push $file --api-key $nugetApiKey --source https://api.nuget.org/v3/index.json

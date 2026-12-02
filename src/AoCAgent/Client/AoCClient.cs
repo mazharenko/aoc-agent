@@ -59,14 +59,14 @@ internal class AoCClient(int year, string sessionToken, IHttpClientFactory httpC
 		var response = await httpClient.PostAsync($"/{year}/day/{day.Num}/answer", form);
 		response.EnsureSuccessStatusCode();
 		var content = await response.Content.ReadAsStringAsync();
-		if (content.Contains("That's the right answer!")) return new SubmissionResult.Correct();
-		if (content.Contains("too high")) return new SubmissionResult.TooHigh();
-		if (content.Contains("too low")) return new SubmissionResult.TooLow();
-		if (content.Contains("That's not the right answer")) return new SubmissionResult.Incorrect();
+		if (content.Contains("That's the right answer!")) return new Correct();
+		if (content.Contains("too high")) return new TooHigh();
+		if (content.Contains("too low")) return new TooLow();
+		if (content.Contains("That's not the right answer")) return new Incorrect();
 		if (content.Contains("You don't seem to be solving the right level."))
 		{
 			if ((await GetDayResults()).IsSolved(day, part))
-				return new SubmissionResult.Correct();
+				return new Correct();
 			throw new InvalidOperationException("Could not interpret the submission result");
 		}
 		var timeLeftRegex = new Regex(@"You have ((?<min>\d+)m )?((?<sec>\d+)s )?left");
@@ -79,7 +79,7 @@ internal class AoCClient(int year, string sessionToken, IHttpClientFactory httpC
 			var sec = timeLeftMatch.Groups["sec"].Success
 				? int.Parse(timeLeftMatch.Groups["sec"].Value)
 				: 0;
-			return new SubmissionResult.TooRecently(new TimeSpan(0, min, sec));
+			return new TooRecently(new TimeSpan(0, min, sec));
 		}
 			
 		throw new InvalidOperationException("Could not interpret the submission result");

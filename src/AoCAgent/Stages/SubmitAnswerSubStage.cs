@@ -43,23 +43,23 @@ internal class SubmitAnswerSubStage(RunnerContext runnerContext)
 				var submissionResult = await client.SubmitAnswer(part.Day, part.PartNum, answer);
 				switch (submissionResult)
 				{
-					case SubmissionResult.Correct:
+					case Correct:
 						runnerContext.Console.MarkupLine($"[[{part.Day:00}/{part.PartNum}]]");
 						runnerContext.Console.Write(Renderables.Correct());
 						return true;
-					case SubmissionResult.Incorrect:
+					case Incorrect:
 						runnerContext.Console.MarkupLine($"[[{part.Day:00}/{part.PartNum}]]");
 						runnerContext.Console.Write(Renderables.Incorrect("wrong"));
 						return false;
-					case SubmissionResult.TooHigh:
+					case TooHigh:
 						runnerContext.Console.MarkupLine($"[[{part.Day:00}/{part.PartNum}]]");
 						runnerContext.Console.Write(Renderables.Incorrect("too high"));
 						return false;
-					case SubmissionResult.TooLow:
+					case TooLow:
 						runnerContext.Console.MarkupLine($"[[{part.Day:00}/{part.PartNum}]]");
 						runnerContext.Console.Write(Renderables.Incorrect("too low"));
 						return false;
-					case SubmissionResult.TooRecently(var toWait):
+					case TooRecently(var toWait):
 						runnerContext.Console.MarkupLine(
 							$"[[{part.Day:00}/{part.PartNum}]] :timer_clock: Answer given too recently. Need to wait {toWait.ToHumanReadable()}");
 						var timeoutStopwatch = Stopwatch.StartNew();
@@ -75,8 +75,6 @@ internal class SubmitAnswerSubStage(RunnerContext runnerContext)
 						}
 
 						continue;
-					default:
-						throw new ArgumentOutOfRangeException(nameof(submissionResult));
 				}
 			}
 		});

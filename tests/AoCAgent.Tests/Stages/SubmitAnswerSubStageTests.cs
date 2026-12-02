@@ -9,10 +9,14 @@ internal class SubmitAnswerSubStageTests
 {
 	private static TestCaseData[] WrongAnswerCases =
 	[
-		new(new SubmissionResult.Incorrect(), false),
-		new(new SubmissionResult.TooHigh(), false),
-		new(new SubmissionResult.TooLow(), false),
-		new(new SubmissionResult.Correct(), true)
+		new TestCaseData((SubmissionResult)new Correct(), true)
+			.SetArgDisplayNames(nameof(Correct)),
+		new TestCaseData((SubmissionResult)new Incorrect(), false)
+			.SetArgDisplayNames(nameof(Incorrect)),
+		new TestCaseData((SubmissionResult)new TooHigh(), false)
+			.SetArgDisplayNames(nameof(TooHigh)),
+		new TestCaseData((SubmissionResult)new TooLow(), false)
+			.SetArgDisplayNames(nameof(TooLow)),
 	];
 
 	[TestCaseSource(nameof(WrongAnswerCases))]
@@ -45,12 +49,13 @@ internal class SubmitAnswerSubStageTests
 		var stage = new SubmitAnswerSubStage(new RunnerContext(FakeYear.Default, services.BuildServiceProvider()));
 		var result = await stage.CalculateAndSubmit(new RunnerPart(dayNum, partNum, part));
 		result.Should().Be(expectedResult);
-		await Verify(console.Output).AddScrubber(sb =>
-		{
-			var s = Regex.Replace(sb.ToString(), "(?<=calculated in )\\S+", "{}");
-			sb.Clear();
-			sb.Append(s);
-		});
+		await Verify(console.Output)
+			.AddScrubber(sb =>
+			{
+				var s = Regex.Replace(sb.ToString(), "(?<=calculated in )\\S+", "{}");
+				sb.Clear();
+				sb.Append(s);
+			});
 	}
 
 	[Test]
@@ -79,8 +84,8 @@ internal class SubmitAnswerSubStageTests
 			.ReturnsLazily(_ =>
 			{
 				if (needToWaitTill > DateTime.Now)
-					return Task.FromResult<SubmissionResult>(new SubmissionResult.TooRecently(needToWaitTill - DateTime.Now));
-				return Task.FromResult<SubmissionResult>(new SubmissionResult.Correct());
+					return Task.FromResult<SubmissionResult>(new TooRecently(needToWaitTill - DateTime.Now));
+				return Task.FromResult<SubmissionResult>(new Correct());
 			});
 		
 		var services = new ServiceCollection();
