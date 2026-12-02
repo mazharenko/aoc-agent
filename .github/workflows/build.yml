@@ -22,11 +22,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
-      - name: Run tests
-        uses: devcontainers/ci@v0.3
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
         with:
-          push: never
-          runCmd: dotnet test ./tests/AoCAgent.Tests/AoCAgent.Tests.csproj -c Release
+          global-json-file: global.json
+      - name: Run tests
+        run: dotnet test ./tests/AoCAgent.Tests/AoCAgent.Tests.csproj -c Release
     
   publish_nuget:
     runs-on: ubuntu-24.04
@@ -35,9 +36,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
-      - name: Publish NuGet package
-        uses: devcontainers/ci@v0.3
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
         with:
-          push: never
-          runCmd: |
-            pwsh -file "./build/publish.ps1" -version ${{ github.ref_name }} -nugetApiKey "${{ secrets.NUGET_APIKEY }}"
+          global-json-file: global.json
+      - name: Publish NuGet package
+        run: |
+          ./build/publish.ps1 -version ${{ github.ref_name }} -nugetApiKey "${{ secrets.NUGET_APIKEY }}"

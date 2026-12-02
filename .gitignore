@@ -9,7 +9,6 @@
 
 *.DotSettings.user
 
-paket-files/
 nuget/
 
 *.received.*

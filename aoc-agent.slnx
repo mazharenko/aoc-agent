@@ -1,11 +1,4 @@
 ﻿<Solution>
-  <Folder Name="/devcontainer/">
-    <File Path=".devcontainer\devcontainer.json" />
-  </Folder>
-  <Folder Name="/paket/">
-    <File Path="paket.dependencies" />
-    <File Path="build\paket.template" />
-  </Folder>
   <Folder Name="/src/">
     <Project Path="src\AoCAgent.Generator.Attributes\AoCAgent.Generator.Attributes.csproj" Type="Classic C#" />
     <Project Path="src\AoCAgent.Generator\AoCAgent.Generator.csproj" Type="Classic C#" />
