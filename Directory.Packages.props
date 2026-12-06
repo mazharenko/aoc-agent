@@ -19,6 +19,6 @@
     <PackageVersion Include="Verify.NUnit" Version="26.6.0" />
     <PackageVersion Include="FakeItEasy" Version="9.0.1" />
     <PackageVersion Include="Spectre.Console.Testing" Version="0.54.0" />
-    <PackageVersion Include="FluentAssertions" Version="6.12.2" />
+    <PackageVersion Include="FluentAssertions" Version="8.11.0" />
   </ItemGroup>
 </Project>
