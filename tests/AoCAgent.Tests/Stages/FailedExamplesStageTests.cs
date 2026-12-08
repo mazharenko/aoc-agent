@@ -28,7 +28,7 @@ public class FailedExamplesStageTests
 		var stage = new FailedExamplesStage(new RunnerContext(FakeYear.Default, services.BuildServiceProvider()));
 		var result = stage.ReportFailedExamples(exampleResults);
 		
-		result.AtLeastOneFailedExample.Should().BeFalse();
+		result.AtLeastOneFailedExample.ShouldBeFalse();
 		
 		await Verify(console.Output);
 	}
@@ -62,7 +62,7 @@ public class FailedExamplesStageTests
 
 		var stage = new FailedExamplesStage(new RunnerContext(FakeYear.Default, services.BuildServiceProvider()));
 		var result = stage.ReportFailedExamples(exampleResults);
-		result.AtLeastOneFailedExample.Should().BeTrue();
+		result.AtLeastOneFailedExample.ShouldBeTrue();
 
 		await Verify(console.Output);
 	}

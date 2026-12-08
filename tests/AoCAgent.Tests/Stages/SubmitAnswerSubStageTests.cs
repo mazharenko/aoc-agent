@@ -48,7 +48,7 @@ internal class SubmitAnswerSubStageTests
 
 		var stage = new SubmitAnswerSubStage(new RunnerContext(FakeYear.Default, services.BuildServiceProvider()));
 		var result = await stage.CalculateAndSubmit(new RunnerPart(dayNum, partNum, part));
-		result.Should().Be(expectedResult);
+		result.ShouldBe(expectedResult);
 		await Verify(console.Output)
 			.AddScrubber(sb =>
 			{
@@ -95,7 +95,7 @@ internal class SubmitAnswerSubStageTests
 		
 		var stage = new SubmitAnswerSubStage(new RunnerContext(FakeYear.Default, services.BuildServiceProvider()));
 		var result = await stage.CalculateAndSubmit(new RunnerPart(dayNum, partNum, part));
-		result.Should().Be(true);
+		result.ShouldBe(true);
 		A.CallTo(() => client.SubmitAnswer(dayNum, partNum, answer))
 			.MustHaveHappenedTwiceExactly();
 

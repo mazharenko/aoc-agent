@@ -1,4 +1,3 @@
-using FluentAssertions.Execution;
 using Microsoft.Extensions.DependencyInjection;
 using Spectre.Console;
 using Spectre.Console.Testing;
@@ -20,7 +19,7 @@ internal class CheckPartExamplesSubStageTests
 		A.CallTo(() => part.GetExamples()).Returns([]);
 
 		var result = RunExamples(part);
-		result.Value.Value.Should().Be(new NoExamples());
+		result.Value.Value.ShouldBe(new NoExamples());
 		await Verify(result.Console);
 	}
 
@@ -37,7 +36,7 @@ internal class CheckPartExamplesSubStageTests
 		A.CallTo(() => part.GetExamples()).Returns([]);
 
 		var result = RunExamples(part);
-		result.Value.Value.Should().Be(new SkipNoExamples());
+		result.Value.Value.ShouldBe(new SkipNoExamples());
 		await Verify(result.Console);
 	}
 
@@ -68,7 +67,7 @@ internal class CheckPartExamplesSubStageTests
 		A.CallTo(() => part.GetExamples()).Returns(examples);
 
 		var result = RunExamples(part);
-		result.Value.Value.Should().Be(new AllCorrect());
+		result.Value.Value.ShouldBe(new AllCorrect());
 		await Verify(result.Console);
 	}
 
@@ -96,7 +95,7 @@ internal class CheckPartExamplesSubStageTests
 		A.CallTo(() => part.GetExamples()).Returns(examples);
 
 		var result = RunExamples(part);
-		result.Value.Value.Should().Be(new NotImplemented());
+		result.Value.Value.ShouldBe(new NotImplemented());
 		await Verify(result.Console);
 	}
 
@@ -136,38 +135,20 @@ internal class CheckPartExamplesSubStageTests
 
 		A.CallTo(() => part.GetExamples()).Returns(examples);
 		var result = RunExamples(part);
-		result.Value.Value.Should().BeOfType<Failed>()
-			.Which.FailedExamples.Should().SatisfyRespectively(
-				x =>
-				{
-					using (new AssertionScope())
-					{
-						x.example.Should().BeSameAs(failedExample);
-						x.actual.Should().Be("41");
-						x.exception.Should().BeNull();
-					}
-				},
-				x =>
-				{
-					using (new AssertionScope())
-					{
-						x.example.Should().BeSameAs(failedWithExceptionExample);
-						x.actual.Should().BeNull();
-						x.exception.Should().NotBeNull();
-						x.exception?.Message.Should().Be("failed with exception");
-					}
-				},
-				x =>
-				{
-					using (new AssertionScope())
-					{
-						x.example.Should().BeSameAs(failedCustomTypeExample);
-						x.actual.Should().Be("actualCustomTypeFormatted");
-						x.exception.Should().BeNull();
-					}
-				}
-			);
-		
+		var failedExamples = result.Value.Value.ShouldBeOfType<Failed>().FailedExamples;
+		failedExamples[0].example.ShouldBeSameAs(failedExample);
+		failedExamples[0].actual.ShouldBe("41");
+		failedExamples[0].exception.ShouldBeNull();
+
+		failedExamples[1].example.ShouldBeSameAs(failedWithExceptionExample);
+		failedExamples[1].actual.ShouldBeNull();
+		failedExamples[1].exception.ShouldNotBeNull();
+		failedExamples[1].exception?.Message.ShouldBe("failed with exception");
+
+		failedExamples[2].example.ShouldBeSameAs(failedCustomTypeExample);
+		failedExamples[2].actual.ShouldBe("actualCustomTypeFormatted");
+		failedExamples[2].exception.ShouldBeNull();
+
 		await Verify(result.Console);
 	}
 

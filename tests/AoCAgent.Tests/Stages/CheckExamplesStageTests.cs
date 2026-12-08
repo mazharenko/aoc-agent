@@ -31,7 +31,7 @@ internal class CheckExamplesStageTests
 		
 		var stage = new CheckExamplesStage(new RunnerContext(year, services.BuildServiceProvider()), 
 			A.Fake<ICheckPartExamplesSubStage>(o => o.Strict()));
-		stage.CheckExamples(stats).Should().BeEmpty();
+		stage.CheckExamples(stats).ShouldBeEmpty();
 		await Verify(console.Output);
 	}
 
@@ -73,10 +73,10 @@ internal class CheckExamplesStageTests
 		var stage = new CheckExamplesStage(new RunnerContext(year, services.BuildServiceProvider()), subStage);
 		var result = stage.CheckExamples(stats);
 		
-		result.Should().NotContain(x => x.part == solvedAndImplemented, "it is solved but implemented");
-		result.Should().NotContain(x => x.part == neitherSolvedNorImplemented, "it is neither solved nor implemented");
-		result.Should().NotContain(x => x.part == solvedAndNotImplemented, "it is solved and not implemented");
-		result.Should().Contain((notSolvedButImplemented, notSolvedButImplementedExpectedResult), "it is solved and implemented");
+		result.ShouldNotContain(x => x.part == solvedAndImplemented, "it is solved but implemented");
+		result.ShouldNotContain(x => x.part == neitherSolvedNorImplemented, "it is neither solved nor implemented");
+		result.ShouldNotContain(x => x.part == solvedAndNotImplemented, "it is solved and not implemented");
+		result.ShouldContain((notSolvedButImplemented, notSolvedButImplementedExpectedResult), "it is solved and implemented");
 		
 		await Verify(console.Output);
 	}

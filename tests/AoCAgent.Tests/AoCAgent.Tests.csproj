@@ -17,6 +17,6 @@
     <PackageReference Include="Verify.NUnit" />
     <PackageReference Include="FakeItEasy" />
     <PackageReference Include="Spectre.Console.Testing" />
-    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="Shouldly" />
   </ItemGroup>
 </Project>

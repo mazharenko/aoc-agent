@@ -4,4 +4,4 @@ global using mazharenko.AoCAgent.Base;
 global using mazharenko.AoCAgent.Stages;
 global using mazharenko.AoCAgent.Client;
 global using FakeItEasy;
-global using FluentAssertions;
+global using Shouldly;
