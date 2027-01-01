@@ -19,3 +19,12 @@ For each year the generator now will generate corresponding classes. Pass the de
 ```cs
 await new mazharenko.AoCAgent.Runner().Run(new Year2023());
 ```
+
+
+If you want to provide the session key yourself, pass it to the `Runner` constructor. 
+
+```cs
+string sessionKey = LoadFromMyConfig();
+await new mazharenko.AoCAgent.Runner(sessionKey).Run(new Year2023());
+
+```

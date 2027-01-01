@@ -58,9 +58,7 @@ A set of [C# source generators](https://learn.microsoft.com/en-us/dotnet/csharp/
     }
     ```
 
-5. When run for the first time, it requests the `session` cookie value from https://adventofcode.com/
-
-    https://github.com/mazharenko/aoc-agent/assets/5635071/e644c7b3-d458-4587-b4e5-f8bd8ff8c054
+5. Save the `session` cookie value from https://adventofcode.com/ to the `.env` file.
 
 6. Run the program. If the implementation is correct, you will earn an Advent of Code star.
 

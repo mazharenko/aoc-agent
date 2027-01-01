@@ -4,9 +4,7 @@ It currently has no command-line arguments for running a specific day or part, o
 
 So, it's supposed to be used the following way:
 
-1. Save the `session` cookie value from https://adventofcode.com/ to the `SESSION.COOKIE` file. If the file does not exist, the agent will prompt for its value when run for the first time.
- 
-    https://github.com/mazharenko/aoc-agent/assets/5635071/e644c7b3-d458-4587-b4e5-f8bd8ff8c054
+1. Save the `session` cookie value from https://adventofcode.com/ to the `.env` file.
 
 2. Run the program with `dotnet watch`. You can run it as it is, but in this case the agent will process your solutions once and exit. With `dotnet watch` it will restart as soon as you fix your implementation, or add another example or day.
 
